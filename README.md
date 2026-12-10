@@ -20,6 +20,9 @@ There are prebuilt binaries for most common platforms so just installing the ext
 ```
 ext install caradhras.uvls-code
 ```
+### Zed
+Install the folder [editors/zed](editors/zed) as a dev extension (`zed: install dev extension`). It downloads a
+prebuilt server for most common platforms, see its [README](editors/zed/README.md).
 ### NeoVim
 
 ## Features
