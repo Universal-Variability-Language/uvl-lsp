@@ -1,0 +1,18 @@
+id = "uvl"
+name = "UVL"
+version = "0.1.0"
+schema_version = 1
+authors = ["UVLS contributors"]
+description = "Universal Variability Language: syntax highlighting, outline, and completions, diagnostics and analysis via the UVL language server (uvls)."
+repository = "https://github.com/Universal-Variability-Language/uvl-lsp"
+
+[grammars.uvl]
+# The grammar is in this repository. After a change of the grammar, set rev to
+# the commit that holds it.
+repository = "https://github.com/Universal-Variability-Language/uvl-lsp"
+rev = "db74eed21376f732847b3fb67548ef0f33a02924"
+path = "tree-sitter-uvl"
+
+[language_servers.uvls]
+name = "UVLS"
+languages = ["UVL"]

@@ -1,0 +1,15 @@
+name = "UVL"
+grammar = "uvl"
+path_suffixes = ["uvl"]
+line_comments = ["// "]
+tab_size = 4
+brackets = [
+  { start = "{", end = "}", close = true, newline = false },
+  { start = "[", end = "]", close = true, newline = false },
+  { start = "(", end = ")", close = true, newline = false },
+  { start = "\"", end = "\"", close = true, newline = false, not_in = ["string", "comment"] },
+  { start = "'", end = "'", close = true, newline = false, not_in = ["string", "comment"] },
+]
+# UVL nests by indentation: the line after a section, a group or a group
+# cardinality starts one level deeper.
+increase_indent_pattern = "^\\s*(features|constraints|imports|include|mandatory|optional|alternative|or|\\[[^\\]]*\\])\\s*(//.*)?$"
