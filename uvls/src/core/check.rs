@@ -246,6 +246,7 @@ pub fn classify_error(root: Node, source: &Rope) -> ErrorInfo {
             || err_raw.contains('>')
             || err_raw.contains('<')
             || err_raw.contains("==")
+            || err_raw.contains("!=")
         {
             return ErrorInfo {
                 location: node_range(root, source),

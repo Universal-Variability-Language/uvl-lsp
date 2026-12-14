@@ -770,12 +770,19 @@ fn translate_constraint(
                     ast::EquationOP::Equal => Expr::Equal(vec![lhs, rhs]),
                     ast::EquationOP::Greater => Expr::StrLess(vec![lhs, rhs]),
                     ast::EquationOP::Smaller => Expr::Not(Expr::StrLessEq(vec![lhs, rhs]).into()),
+                    ast::EquationOP::NotEqual => Expr::Not(Expr::Equal(vec![lhs, rhs]).into()),
+                    // Same reading of the string order as Greater and Smaller above.
+                    ast::EquationOP::GreaterEqual => Expr::StrLessEq(vec![lhs, rhs]),
+                    ast::EquationOP::SmallerEqual => Expr::Not(Expr::StrLess(vec![lhs, rhs]).into()),
                 }
             } else {
                 match op {
                     ast::EquationOP::Equal => Expr::Equal(vec![lhs, rhs]),
                     ast::EquationOP::Greater => Expr::Greater(vec![lhs, rhs]),
                     ast::EquationOP::Smaller => Expr::Less(vec![lhs, rhs]),
+                    ast::EquationOP::NotEqual => Expr::Not(Expr::Equal(vec![lhs, rhs]).into()),
+                    ast::EquationOP::GreaterEqual => Expr::Not(Expr::Less(vec![lhs, rhs]).into()),
+                    ast::EquationOP::SmallerEqual => Expr::Not(Expr::Greater(vec![lhs, rhs]).into()),
                 }
             }
         }

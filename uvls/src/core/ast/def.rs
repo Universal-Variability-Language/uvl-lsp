@@ -221,6 +221,9 @@ pub enum EquationOP {
     Greater,
     Smaller,
     Equal,
+    NotEqual,
+    GreaterEqual,
+    SmallerEqual,
 }
 
 #[derive(Clone, Debug)]
