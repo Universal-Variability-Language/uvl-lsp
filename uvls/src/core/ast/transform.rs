@@ -873,6 +873,9 @@ fn opt_equation(node: Node) -> Option<EquationOP> {
         "==" => Some(EquationOP::Equal),
         ">" => Some(EquationOP::Greater),
         "<" => Some(EquationOP::Smaller),
+        "!=" => Some(EquationOP::NotEqual),
+        ">=" => Some(EquationOP::GreaterEqual),
+        "<=" => Some(EquationOP::SmallerEqual),
         _ => None,
     }
 }

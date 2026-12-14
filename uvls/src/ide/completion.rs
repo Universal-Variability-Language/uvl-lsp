@@ -199,6 +199,7 @@ pub fn estimate_expr(node: Node, pos: &Position, source: &Rope) -> CompletionEnv
             || err_raw.contains('&')
             || err_raw.contains('|')
             || err_raw.contains("==")
+            || err_raw.contains("!=")
         {
             return CompletionEnv::Constraint;
         }
